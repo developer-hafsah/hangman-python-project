@@ -1,0 +1,9 @@
+lion          
+tiger         
+elephant
+rabbit
+ostrich
+cat
+panda
+zebra
+pony

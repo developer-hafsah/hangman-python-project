@@ -1,0 +1,8 @@
+python
+variable
+function
+compiler
+loops
+lists
+dictionary
+git

@@ -1,0 +1,11 @@
+classroom
+teacher
+student
+books
+stationary
+lectures
+tests
+quizzes
+exams
+result
+respect
