@@ -1,26 +1,58 @@
-#playable game():
-#guesssing letters, updating progresss:
 
-print("-"*20)
-
-name= input("Enter your name: ")
-age=int(input("Enter your age: "))
-
-print(f"Player name:\t{name},\n\nPlayer Age:\t{age}")
+while attempts >0 and "_" in progress:
 
 
-guess_letter=input("Guess letters of a word:\t")
-correct_words=[""]
-guessed_words=[]
-wrong_guesses=0
+    choice= input("Enter a letter (or type 'guess' to guess full word, 'quit' to exit):~ ").strip().lower()
+    if len(choice)==1:
+        
+            if choice in guessed_letters:
+                print("Letter already Guessed!")
+                continue
+            guessed_letters.append(choice)
 
-while wrong_guesses<=6:
-    for i in range(len(correct_words)):
-        if guess_letter in correct_words[i]:
-            print("You guesssed correct letter!")
-            while 
-    else:
-        wrong_guess+=1
-        guess_letter=input("Guess letters of a word:\t")
+            if choice in word:
+                for i,letter in enumerate(word):
+                    if letter==choice:
+                        progress[i]=choice
+                        print(f"Letter Guessed Correctly! \nProgress: {choice}")
+             
+           
+            else:
+                attempts-=1
+                print(f"Wrong Guess! Remaining Attempts: {attempts}")
+                show_hangman(attempts)
 
+                
+            print(' '.join(progress))
+
+           
+                
+
+    elif len(choice)!=1:
+        if choice in ["guess"]:
+            guess=input("Enter your complete word guess: ")
+            if guess == word:
+                progress=list(word)
+                print("Word Guessed Right!")
+                break
+            else:
+                print("Word Guessed Wrong! Try Again")
+                attempts-=1
+                print(f"Remaining Attempts:{attempts}")
+                show_hangman(attempts)
+
+                continue
+
+        elif choice in ["quit","q"]:
+            print("Leaving the game! Take CARE BUD. BYE....")
+            break
+        else:
+            print("\n\n\t\tEnter a Valid Choice: ")
+
+if "_" not in progress:
+    print("Congratulations You wON!")
+elif attempts==0:
+    print(f"You lose! You are out of attempts\n\n-->The Word was: {word}")
     
+    
+
