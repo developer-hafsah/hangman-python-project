@@ -30,7 +30,7 @@ won, remaining_attempts, wrong_guesses = play_game(word, attempts, progress, gue
 if won is not None:  
     score = calculate_score(len(word), wrong_guesses, won)
     display_score(score, len(word), wrong_guesses)
-    stats=update_statistics(stats,won,score)
+    stats = update_statistics(stats,won,score)
     display_statistics(stats)
 else:
     print("\nGame Ended without completion. No stats recorded")
