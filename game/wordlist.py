@@ -8,9 +8,9 @@
 from pathlib import Path
 import random
 
+base_path = Path("words/categories")
 
-
-def category_file(category:str):
+def category_file(category:str,base_path:Path):
     """
     Get the file path for a given category.
     
@@ -19,7 +19,7 @@ def category_file(category:str):
         
     Assigns category_file according to the selected category
     """
-    base_path = Path("words/categories")
+    
     if category in ["animals","1"]:
         return base_path/"animals.txt"
 
@@ -49,9 +49,8 @@ def _get_random_word(filePath:Path):
     """Function to guess a random word from file."""
     words=filePath.read_text().splitlines()
     return random.choice(words)
-word=_get_random_word(category_file)
 
 
 
 
-print(f"New Word selected from Category {category}, Length: {len(word)}")
+
