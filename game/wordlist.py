@@ -23,8 +23,8 @@ def category_file(category:str,base_path:Path):
     if category in ["animals","1"]:
         return base_path/"animals.txt"
 
-    elif category in ["education","2"]:
-        return base_path/"education.txt"
+    elif category in ["countries","2"]:
+        return base_path/"countries.txt"
 
     elif category in ["fruits","3"]:
 

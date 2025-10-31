@@ -30,7 +30,7 @@ def load_statistics():
         }
     except (IndexError, ValueError):
         # Corrupted file - return defaults
-        print("⚠️ Stats file corrupted, resetting statistics.")
+        print(" Stats file corrupted, resetting statistics.")
         return {
             'games_played': 0,
             'wins': 0,
@@ -49,7 +49,7 @@ def save_statistics(stats):
     stats_file = Path("stats.txt")
     content = f"{stats['games_played']}\n{stats['wins']}\n{stats['losses']}\n{stats['total_score']}"
     stats_file.write_text(content)
-    print(f"✓ Statistics saved to {stats_file}")
+    print(f"---Statistics saved to {stats_file}")
 
 
 def update_statistics(stats, won, score):
@@ -59,7 +59,7 @@ def update_statistics(stats, won, score):
     """
     if won is None:
      
-        print("⚠️ Game quit - statistics not updated")
+        print("--- Game quit - statistics not updated")
         return stats
     
     stats['games_played'] += 1
@@ -89,7 +89,7 @@ def display_statistics(stats):
         avg_score = stats['total_score'] / stats['games_played']
     
     print("\n" + "=" * 50)
-    print("📊 OVERALL STATISTICS")
+    print("*****OVERALL STATISTICS******")
     print(f"Games Played: {stats['games_played']}")
     print(f"Wins: {stats['wins']} | Losses: {stats['losses']}")
     print(f"Win Rate: {win_rate:.2f}%")

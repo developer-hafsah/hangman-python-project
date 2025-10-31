@@ -1,4 +1,4 @@
-# game/scoring.py
+
 
 def calculate_score(word_length, wrong_guesses, won):
     """
@@ -14,11 +14,11 @@ def calculate_score(word_length, wrong_guesses, won):
     
     return max(0, score) 
 
+
 def display_score(score, word_length, wrong_guesses):
-    """Display score with breakdown."""
-    print("\n" + "=" * 50)
-    print(" - - - - - - SCORE BREAKDOWN - - - - - - ")
-    print(f"Word Length: {word_length} letters × 10 = {word_length * 10} points")
-    print(f"Wrong Guesses: {wrong_guesses} × 5 = {wrong_guesses * 5} penalty")
-    print(f"Final Score: {score} points")
-    print("=" * 50)
+    """Display score in simplified format."""
+    if score > 0:
+        print(f"\n You earned {score} points! : )")
+     #   print(f"   ({word_length} letters × 10 = {word_length * 10}, minus {wrong_guesses} wrong × 5 = -{wrong_guesses * 5})")
+    else:
+        print("\n No points earned this round. :(")

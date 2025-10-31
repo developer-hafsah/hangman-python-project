@@ -9,3 +9,28 @@ game_log/
 #IDE files
 .vscode/
 .idea/
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+
+# Game data (if created)
+stats.txt
+stats.tx
+game_log/
+
+# IDE / Editor files
+.vscode/
+.idea/
+
+# Jupyter notebooks checkpoint (if ever used)
+.ipynb_checkpoints/
+
+# OS system files
+.DS_Store
+Thumbs.db

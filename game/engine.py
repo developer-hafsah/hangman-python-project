@@ -1,4 +1,4 @@
-# game/engine.py
+
 from game.ascii_art import show_hangman
 
 
@@ -9,115 +9,105 @@ def play_game(word, attempts, progress, guessed_letters):
         word: random word selected from categories/words.txt
         attempts: Number of attempts, remaining attempts
         progress: List of correctly guessed letters
-        guessed_letters: List of guessed letters (wrong+right)
+        guessed_letters: List of ALL guesses with results (format: "letter(C/W)")
     
     Returns:
         tuple: (won: bool, remaining_attempts: int, wrong_guesses: int)
     """
     wrong_guesses = 0
+    already_guessed = []  #tracking guessed letters
     
     while attempts > 0 and "_" in progress:
         
-        choice = input("Enter a your guess(letter/letters/word) or type 'quit' to exit):~ ").strip().lower()
+        choice = input("\nEnter your guess (letter/letters/word) or 'quit' to exit: ").strip().lower()
         
-        # ========== QUIT ==========
-        if choice in ["quit", "exit", "q"]:
+        #quit
+        if choice in ["quit", "exit"]:
             print("\nLeaving the game! Take CARE BUD. BYE....")
             return None, attempts, wrong_guesses
         
-        # ========== VALIDATION: Empty Input ==========
+        #validation for empty input
         if not choice:
-            print("Please Enter Something!")
+            print(" Please Enter Something!")
             continue
         
-        # ========== VALIDATION: Only Letters ==========
+        # validation for onlyletters, no other input than letters
         if not choice.isalpha():
             print("Please enter only Letters!")
             continue
         
-        # ========== CASE 1: SINGLE CHARACTER ==========
+        #check if letter is already guessed or not
+        if choice in already_guessed:
+            print("Already Guessed! Try something else.")
+            continue
+        
+        already_guessed.append(choice)
+        
+        # ========== CASE 1: SINGLE LETTER ==========
         if len(choice) == 1:
-            
-            if choice in guessed_letters:
-                print(" Letter Already Guessed!")
-                continue
-            
-            guessed_letters.append(choice)
-            print(f"Guessed Letters: {guessed_letters}")
-            
             if choice in word:
+                # Reveal all occurrences of the letter
                 for i, letter in enumerate(word):
                     if letter == choice:
                         progress[i] = choice
-                print(f"✓ Letter Guessed Correctly! Progress -> {choice}")
+                guessed_letters.append(f"{choice}(C)")
+                print(f"\nCorrect! Progress: {' '.join(progress)}")
             else:
                 attempts -= 1
                 wrong_guesses += 1
-                print(f"✗ Wrong Guess! Remaining Attempts: {attempts}")
+                guessed_letters.append(f"{choice}(W)")
+                print(f"\nWrong! Progress: {' '.join(progress)}")
+                print(f"Remaining Attempts: {attempts}")
                 show_hangman(wrong_guesses)
             
-            print(f"Word: {' '.join(progress)}")
+            print(f"Guessed: {', '.join(guessed_letters)}")
         
         # ========== CASE 2: MULTIPLE CHARACTERS ==========
         else:
-            # Check 1: Is it the EXACT word?
+            # Check if it's the EXACT full word
             if choice == word:
                 progress = list(word)
-                print(f"✓✓✓ PERFECT! You guessed the complete word: '{word.upper()}'")
-                break  # Exit loop - player won!
+                guessed_letters.append(f"{choice}(C)")
+                print(f"\n----------PERFECT! You guessed the complete word: '{word.upper()}'")
+                break
             
-            # Check 2: Same length as word? Then it's a full word guess (wrong)
-            if len(choice) == len(word):
-                attempts -= 1
-                wrong_guesses += 1
-                print(f"✗ Wrong word guess! '{choice}' is not the word.")
-                print(f"Remaining Attempts: {attempts}")
-                show_hangman(wrong_guesses)
-                print(f"Word: {' '.join(progress)}")
-                continue
-            
-            # Check 3: Look for CONSECUTIVE substring match
+            # Check for CONSECUTIVE substring match
             found_consecutive = False
             
-            # Try each position in the word
             for i in range(len(word) - len(choice) + 1):
-                # Check if choice matches consecutively at position i
                 if word[i:i+len(choice)] == choice:
                     found_consecutive = True
                     
-                    # Reveal ALL occurrences of each letter in the guess
-                    for letter in set(choice):  # Use set to get unique letters
-                        for j, word_letter in enumerate(word):
-                            if word_letter == letter:
-                                progress[j] = letter
-                        
-                        if letter not in guessed_letters:
-                            guessed_letters.append(letter)
+                    # Reveal the consecutive substring
+                    for j in range(i, i + len(choice)):
+                        progress[j] = word[j]
                     
-                    print(f"✓ Correct! '{choice}' matched.")
-                    print(f"   All occurrences of these letters revealed!")
+                    guessed_letters.append(f"{choice}(C)")
+                    print(f" Correct! '{choice}' found in sequence.")
+                    print(f"Progress: {' '.join(progress)}")
                     break
             
             if not found_consecutive:
-                # Not found consecutively - wrong guess
+                # Wrong guess - not found consecutively
                 attempts -= 1
                 wrong_guesses += 1
-                print(f"✗ Wrong! '{choice}' not found in the word")
+                guessed_letters.append(f"{choice}(W)")
+                print(f"✗ Wrong! '{choice}' not found as consecutive letters.")
+                print(f"Progress: {' '.join(progress)}")
                 print(f"Remaining Attempts: {attempts}")
                 show_hangman(wrong_guesses)
             
-            print(f"Word: {' '.join(progress)}")
-            print(f"Guessed Letters: {guessed_letters}")
+            print(f"Guessed: {', '.join(guessed_letters)}")
     
-    # ========== GAME OVER - Check Result ==========
+    # Game Over, Check Result
     if "_" not in progress:
         print("\n" + "=" * 50)
-        print(" Congratulations You WON! ")
+        print("****Congratulations You WON! ****")
         print("=" * 50)
         return True, attempts, wrong_guesses
     elif attempts == 0:
         print("\n" + "=" * 50)
         print(f"You lose! You are out of attempts")
-        print(f"--> The Word was: {word.upper()}")
+        print(f"The Word was: {word.upper()}")
         print("=" * 50)
         return False, 0, wrong_guesses
